@@ -1,0 +1,298 @@
+{
+  "generated_utc": "2026-12-04T20:58:00.915373+00:00",
+  "system": "Windows",
+  "release": "11",
+  "machine": "AMD64",
+  "logical_cpus": 20,
+  "go": "go version go1.27.4 windows/amd64",
+  "python": "3.12.16",
+  "source_sha256": "9c90072d21b9bfd1571ea9c8dbd830539874f75e5b7fc0414976eab49b4f6e18",
+  "go_sum_sha256": "527011059ffc4f7040c9a7d445a9cbfa8d3aaab2b25387826a67ce94ee5ed796",
+  "crashes": [
+    {
+      "checkpoint": "after_claim",
+      "before_retry": {
+        "jobs": 1,
+        "done": 0,
+        "receipts": 0,
+        "observations": 0,
+        "deliveries": 1
+      },
+      "after_recovery": {
+        "done": 1,
+        "receipts": 1,
+        "observations": 1,
+        "attempts": 2
+      }
+    },
+    {
+      "checkpoint": "after_ack",
+      "before_retry": {
+        "jobs": 1,
+        "done": 1,
+        "receipts": 1,
+        "observations": 1,
+        "deliveries": 1
+      },
+      "after_recovery": {
+        "done": 1,
+        "receipts": 1,
+        "observations": 1,
+        "attempts": 1
+      }
+    },
+    {
+      "checkpoint": "after_claim",
+      "before_retry": {
+        "jobs": 1,
+        "done": 0,
+        "receipts": 0,
+        "observations": 0,
+        "deliveries": 1
+      },
+      "after_recovery": {
+        "done": 1,
+        "receipts": 1,
+        "observations": 1,
+        "attempts": 2
+      }
+    },
+    {
+      "checkpoint": "after_effect_commit",
+      "before_retry": {
+        "jobs": 1,
+        "done": 0,
+        "receipts": 1,
+        "observations": 1,
+        "deliveries": 1
+      },
+      "after_recovery": {
+        "done": 1,
+        "receipts": 1,
+        "observations": 1,
+        "attempts": 2
+      }
+    },
+    {
+      "checkpoint": "before_effect_commit",
+      "before_retry": {
+        "jobs": 1,
+        "done": 0,
+        "receipts": 0,
+        "observations": 0,
+        "deliveries": 1
+      },
+      "after_recovery": {
+        "done": 1,
+        "receipts": 1,
+        "observations": 1,
+        "attempts": 2
+      }
+    },
+    {
+      "checkpoint": "after_claim",
+      "before_retry": {
+        "jobs": 1,
+        "done": 0,
+        "receipts": 0,
+        "observations": 0,
+        "deliveries": 1
+      },
+      "after_recovery": {
+        "done": 1,
+        "receipts": 1,
+        "observations": 1,
+        "attempts": 2
+      }
+    },
+    {
+      "checkpoint": "after_effect_commit",
+      "before_retry": {
+        "jobs": 1,
+        "done": 0,
+        "receipts": 1,
+        "observations": 1,
+        "deliveries": 1
+      },
+      "after_recovery": {
+        "done": 1,
+        "receipts": 1,
+        "observations": 1,
+        "attempts": 2
+      }
+    },
+    {
+      "checkpoint": "after_effect_commit",
+      "before_retry": {
+        "jobs": 1,
+        "done": 0,
+        "receipts": 1,
+        "observations": 1,
+        "deliveries": 1
+      },
+      "after_recovery": {
+        "done": 1,
+        "receipts": 1,
+        "observations": 1,
+        "attempts": 2
+      }
+    },
+    {
+      "checkpoint": "after_ack",
+      "before_retry": {
+        "jobs": 1,
+        "done": 1,
+        "receipts": 1,
+        "observations": 1,
+        "deliveries": 1
+      },
+      "after_recovery": {
+        "done": 1,
+        "receipts": 1,
+        "observations": 1,
+        "attempts": 1
+      }
+    },
+    {
+      "checkpoint": "after_ack",
+      "before_retry": {
+        "jobs": 1,
+        "done": 1,
+        "receipts": 1,
+        "observations": 1,
+        "deliveries": 1
+      },
+      "after_recovery": {
+        "done": 1,
+        "receipts": 1,
+        "observations": 1,
+        "attempts": 1
+      }
+    },
+    {
+      "checkpoint": "before_effect_commit",
+      "before_retry": {
+        "jobs": 1,
+        "done": 0,
+        "receipts": 0,
+        "observations": 0,
+        "deliveries": 1
+      },
+      "after_recovery": {
+        "done": 1,
+        "receipts": 1,
+        "observations": 1,
+        "attempts": 2
+      }
+    },
+    {
+      "checkpoint": "before_effect_commit",
+      "before_retry": {
+        "jobs": 1,
+        "done": 0,
+        "receipts": 0,
+        "observations": 0,
+        "deliveries": 1
+      },
+      "after_recovery": {
+        "done": 1,
+        "receipts": 1,
+        "observations": 1,
+        "attempts": 2
+      }
+    }
+  ],
+  "load": [
+    {
+      "workers": 4,
+      "jobs": 256,
+      "input_rows": 308,
+      "seed": 9300,
+      "elapsed_seconds": 1.391666599999553,
+      "jobs_per_second": 183.95210462051918,
+      "audit": {
+        "done": 256,
+        "receipts": 256,
+        "observations": 256,
+        "attempts": 256
+      }
+    },
+    {
+      "workers": 1,
+      "jobs": 256,
+      "input_rows": 308,
+      "seed": 9301,
+      "elapsed_seconds": 1.27909980000004,
+      "jobs_per_second": 200.14075524051523,
+      "audit": {
+        "done": 256,
+        "receipts": 256,
+        "observations": 256,
+        "attempts": 256
+      }
+    },
+    {
+      "workers": 1,
+      "jobs": 256,
+      "input_rows": 308,
+      "seed": 9302,
+      "elapsed_seconds": 1.3416489999999612,
+      "jobs_per_second": 190.8099659448987,
+      "audit": {
+        "done": 256,
+        "receipts": 256,
+        "observations": 256,
+        "attempts": 256
+      }
+    },
+    {
+      "workers": 4,
+      "jobs": 256,
+      "input_rows": 308,
+      "seed": 9303,
+      "elapsed_seconds": 1.4666274000001067,
+      "jobs_per_second": 174.55012772840695,
+      "audit": {
+        "done": 256,
+        "receipts": 256,
+        "observations": 256,
+        "attempts": 256
+      }
+    },
+    {
+      "workers": 4,
+      "jobs": 256,
+      "input_rows": 308,
+      "seed": 9304,
+      "elapsed_seconds": 1.3566749999999956,
+      "jobs_per_second": 188.69662962758275,
+      "audit": {
+        "done": 256,
+        "receipts": 256,
+        "observations": 256,
+        "attempts": 256
+      }
+    },
+    {
+      "workers": 1,
+      "jobs": 256,
+      "input_rows": 308,
+      "seed": 9305,
+      "elapsed_seconds": 1.296255100000053,
+      "jobs_per_second": 197.49199058116687,
+      "audit": {
+        "done": 256,
+        "receipts": 256,
+        "observations": 256,
+        "attempts": 256
+      }
+    }
+  ],
+  "negative_control": {
+    "mutation": "increment on replayed receipt",
+    "test": "TestFencingAndExactlyOnceAfterTakeover",
+    "observed_observations": 2,
+    "expected_observations": 1,
+    "outcome": "rejected"
+  }
+}

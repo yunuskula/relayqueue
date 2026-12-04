@@ -1,0 +1,4 @@
+/relayqueue
+/relayqueue.exe
+*.sqlite*
+__pycache__/
