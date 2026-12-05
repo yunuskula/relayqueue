@@ -1,5 +1,7 @@
 # RelayQueue
 
+[![CI](https://github.com/yunuskula/relayqueue/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/yunuskula/relayqueue/actions/workflows/ci.yml)
+
 A durable Go job queue for counting sensor observations. An edge collector can resend a batch after losing a response. Independent worker processes can die and restart against the same SQLite file. The collector gives each observation a stable ID; the committed count for its sensor increases once, even when the same job is delivered again.
 
 ## Try it
@@ -33,6 +35,12 @@ Place flags before the command. `-lease 10s` sets the claim duration. Labels are
 
 SQLite WAL and full synchronous commits put the queue, receipts and materialized counts in one durability domain. SQLite serializes writes, including writers in different processes. That constraint is visible in the load measurements. The separate acknowledgement deliberately exposes the failure window encountered when a worker finishes useful work before it reports completion.
 
+| Guarantee | Implementation and verification |
+| --- | --- |
+| A repeated event ID is idempotent and a conflicting batch rolls back | [Enqueue transaction](internal/queue/store.go#L86) · [Replay and conflict test](internal/queue/store_test.go#L31) |
+| Expired lease owners cannot apply or acknowledge work after takeover | [Claim and apply](internal/queue/store.go#L120) · [Takeover test](internal/queue/store_test.go#L55) |
+| A committed receipt gates one local sensor increment | [Receipt and count transaction](internal/queue/store.go#L142) · [Rollback test](internal/queue/store_test.go#L91) · [Negative control and crash observations](results/local.json) |
+
 ## Crash evidence
 
 The harness starts the production processing path inside a test-only child executable. The child signals a named boundary and blocks. The parent forcibly terminates it (`SIGKILL` on Unix, process termination on Windows), reopens the database and inspects state **before** allowing a retry. Recovery then goes through the shipped CLI.
@@ -44,7 +52,7 @@ The harness starts the production processing path inside a test-only child execu
 | After effect commit, before acknowledgement | Incomplete job with a receipt and count | Two, one count |
 | After acknowledgement | Complete job with a receipt and count | One |
 
-The independent Python audit compares every completed job ID and sensor with the generated inputs, checks every receipt and each per-sensor count, and runs SQLite's integrity and foreign-key checks. A negative control removes the deduplication guard in a temporary source copy. The takeover regression test must detect the resulting double count. The test binary is the only entry point that can pause workers at checkpoints.
+The independent Python audit compares every completed job ID and sensor with the generated inputs, checks every receipt and each per-sensor count, and runs SQLite's integrity and foreign-key checks. A negative control removes the deduplication guard in a temporary source copy. The takeover regression test must detect the resulting double count. The test binary is the only entry point that can pause workers at checkpoints. [Crash harness and audit](scripts/verify.py) · [Test worker](internal/queue/store_test.go#L158)
 
 ## Measurements
 
