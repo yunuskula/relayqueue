@@ -27,6 +27,12 @@ func TestCLIReplayAndTotals(t *testing.T) {
 			t.Fatal(st, err)
 		}
 	}
+	if st, err := call("ingest", `{"ID":"r1","Sensor":"north","context":{"id":"ignored"}}`+"\n"); err != nil || st["jobs"] != 2 {
+		t.Fatal(st, err)
+	}
+	if _, err := call("ingest", `{"id":"r3","sensor":"north"} {}`+"\n"); err == nil {
+		t.Fatal("accepted multiple objects on the same line")
+	}
 	if _, err := call("ingest", "{\"id\":\"r3\",\"sensor\":\"north\"}\ninvalid\n"); err == nil {
 		t.Fatal("accepted broken batch")
 	}
@@ -37,5 +43,30 @@ func TestCLIReplayAndTotals(t *testing.T) {
 	totals, err := call("totals", "")
 	if err != nil || len(totals) != 1 || totals["north"] != 2 {
 		t.Fatal(totals, err)
+	}
+}
+
+func TestAmbiguousEventFieldsRejectWholeBatch(t *testing.T) {
+	for _, line := range []string{
+		`{"id":"first","id":"second","sensor":"north"}`,
+		`{"id":"first","sensor":"north","SENSOR":"south"}`,
+		`{"id":"first","i\u0064":"second","sensor":"north"}`,
+	} {
+		t.Run(line, func(t *testing.T) {
+			path := filepath.Join(t.TempDir(), "queue.sqlite")
+			input := "{\"id\":\"valid\",\"sensor\":\"north\"}\n" + line + "\n"
+			err := run([]string{"-db", path, "ingest"}, strings.NewReader(input), &bytes.Buffer{})
+			if err == nil || !strings.Contains(err.Error(), "line 2: duplicate") {
+				t.Fatalf("expected duplicate-field error, got %v", err)
+			}
+			var output bytes.Buffer
+			if err := run([]string{"-db", path, "status"}, strings.NewReader(""), &output); err != nil {
+				t.Fatal(err)
+			}
+			var status map[string]int
+			if err := json.Unmarshal(output.Bytes(), &status); err != nil || status["jobs"] != 0 {
+				t.Fatal(status, err)
+			}
+		})
 	}
 }
