@@ -27,6 +27,8 @@ The example repeats one observation. The final command prints `{"north":1,"south
 
 Place flags before the command. `-lease 10s` sets the claim duration. Labels are 1–96 ASCII characters, starting with a letter or digit and allowing dots, underscores and hyphens afterward. Input is bounded at 10,000 events per transaction. A failed command writes a diagnostic on stderr and exits nonzero.
 
+Each line may provide the event ID and sensor field only once, including case variants and JSON-escaped spellings. A duplicate field rejects the batch before any event is written.
+
 ## Why redelivery is safe
 
 1. **Claim.** One SQLite update selects the earliest eligible job and returns an incremented generation. The generation distinguishes a new owner from a suspended older worker.

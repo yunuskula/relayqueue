@@ -3,6 +3,7 @@ package main
 
 import (
 	"bufio"
+	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
@@ -10,10 +11,59 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"strings"
 	"time"
 
 	"relayqueue/internal/queue"
 )
+
+func decodeEvent(line []byte) (queue.Event, error) {
+	var event queue.Event
+	decoder := json.NewDecoder(bytes.NewReader(line))
+	token, err := decoder.Token()
+	if err != nil {
+		return event, err
+	}
+	if token != json.Delim('{') {
+		return event, errors.New("expected an event object")
+	}
+	var seenID, seenSensor bool
+	for decoder.More() {
+		token, err := decoder.Token()
+		if err != nil {
+			return event, err
+		}
+		key, ok := token.(string)
+		if !ok {
+			return event, errors.New("expected an event field name")
+		}
+		var field any
+		switch {
+		case strings.EqualFold(key, "id"):
+			if seenID {
+				return event, errors.New("duplicate event ID field")
+			}
+			seenID, field = true, &event.ID
+		case strings.EqualFold(key, "sensor"):
+			if seenSensor {
+				return event, errors.New("duplicate sensor field")
+			}
+			seenSensor, field = true, &event.Sensor
+		default:
+			field = new(json.RawMessage)
+		}
+		if err := decoder.Decode(field); err != nil {
+			return event, err
+		}
+	}
+	if _, err := decoder.Token(); err != nil {
+		return event, err
+	}
+	if _, err := decoder.Token(); !errors.Is(err, io.EOF) {
+		return event, errors.New("expected exactly one event object per line")
+	}
+	return event, nil
+}
 
 func run(args []string, input io.Reader, output io.Writer) error {
 	fs := flag.NewFlagSet("relayqueue", flag.ContinueOnError)
@@ -33,8 +83,8 @@ func run(args []string, input io.Reader, output io.Writer) error {
 	if cmd == "ingest" {
 		scanner := bufio.NewScanner(input)
 		for line := 1; scanner.Scan(); line++ {
-			var event queue.Event
-			if err := json.Unmarshal(scanner.Bytes(), &event); err != nil {
+			event, err := decodeEvent(scanner.Bytes())
+			if err != nil {
 				return fmt.Errorf("line %d: %w", line, err)
 			}
 			events = append(events, event)
